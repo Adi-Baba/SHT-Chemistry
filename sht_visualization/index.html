@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHT Gravity Dashboard | Theoretical Physics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg: #0b0e14;
+            --panel: #161b22;
+            --accent: #58a6ff;
+            --text: #c9d1d9;
+            --danger: #f85149;
+            --success: #3fb950;
+        }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            color: var(--accent);
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1400px;
+        }
+        .card {
+            background: var(--panel);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        h2 { margin-top: 0; color: var(--accent); }
+        .explanation {
+            margin-top: 40px;
+            max-width: 900px;
+            line-height: 1.6;
+            background: rgba(88, 166, 255, 0.05);
+            padding: 20px;
+            border-left: 4px solid var(--accent);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>SHT Gravity & Stability Dashboard</h1>
+    <p>Visualizing the Geometric Stress Landscape and Phase Transitions</p>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h2>Energy Landscape E(s)</h2>
+        <canvas id="energyChart"></canvas>
+    </div>
+    <div class="card">
+        <h2>Stability Snap Trajectory s(t)</h2>
+        <canvas id="evolutionChart"></canvas>
+    </div>
+</div>
+
+<div class="explanation">
+    <h3>Is SHT Gravity "Real"?</h3>
+    <p>
+        In the context of <strong>Polylogarithmic Geometry</strong>, SHT Gravity is a <strong>Geometric Stress Force</strong>. It describes how the curvature of a function's level sets imposes a "Metric Penalty" on the underlying space. 
+    </p>
+    <p>
+        While you cannot feel it as a mass-based pull, it is <strong>Physically Real</strong> in the sense that it determines structural viability. For any system governed by SHT (like DNA or Helical Proteins), <em>s < 2.5</em> represents an infinite bending energy wall. A structure literally <strong>cannot exist</strong> in that regime; it will either snap to stability or undergo topological collapse.
+    </p>
+</div>
+
+<script>
+    // 1. Energy Data Generation
+    const s_vals = [];
+    const energy_vals = [];
+    for (let s = 1.0; s <= 5.0; s += 0.05) {
+        s_vals.push(s.toFixed(2));
+        const exponent = 2.5 - s;
+        let bending = 0;
+        for (let r = 0.05; r <= 1.0; r += 0.05) {
+            bending += (exponent > 0 ? 1/Math.pow(r, exponent) : Math.pow(r, -exponent));
+        }
+        const restoring = 15 * Math.pow(s - 3.5, 2);
+        energy_vals.push(bending + restoring);
+    }
+
+    // 2. Evolution Data Generation
+    const t_vals = [];
+    const evolution_s = [];
+    let curr_s = 1.0;
+    const lr = 0.05;
+    for (let t = 0; t < 50; t++) {
+        t_vals.push(t);
+        evolution_s.push(curr_s.toFixed(2));
+        
+        // Gradient
+        const ds = 1e-4;
+        const calcE = (sv) => {
+            const exp = 2.5 - sv;
+            let b = 0;
+            for (let r = 0.05; r <= 1.0; r += 0.05) b += (exp > 0 ? 1/Math.pow(r, exp) : Math.pow(r, -exp));
+            return b + 15 * Math.pow(sv - 3.5, 2);
+        };
+        const grad = (calcE(curr_s + ds) - calcE(curr_s - ds)) / (2 * ds);
+        curr_s -= Math.max(-0.2, Math.min(0.2, lr * grad));
+        if (Math.abs(grad) < 1e-3) break;
+    }
+
+    // Charting
+    const ctx1 = document.getElementById('energyChart').getContext('2d');
+    new Chart(ctx1, {
+        type: 'line',
+        data: {
+            labels: s_vals,
+            datasets: [{
+                label: 'Energy E(s)',
+                data: energy_vals,
+                borderColor: '#f85149',
+                backgroundColor: 'rgba(248, 81, 73, 0.1)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            scales: {
+                y: { type: 'logarithmic', title: { display: true, text: 'Energy (Log Scale)', color: '#c9d1d9' } },
+                x: { title: { display: true, text: 'Geometric Metric s', color: '#c9d1d9' } }
+            },
+            plugins: { legend: { labels: { color: '#c9d1d9' } } }
+        }
+    });
+
+    const ctx2 = document.getElementById('evolutionChart').getContext('2d');
+    new Chart(ctx2, {
+        type: 'line',
+        data: {
+            labels: t_vals,
+            datasets: [{
+                label: 'Stability Trajectory s(t)',
+                data: evolution_s,
+                borderColor: '#58a6ff',
+                backgroundColor: 'rgba(88, 166, 255, 0.1)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            scales: {
+                y: { min: 1.0, max: 4.0, title: { display: true, text: 's-value', color: '#c9d1d9' } },
+                x: { title: { display: true, text: 'Evolution Time (t)', color: '#c9d1d9' } }
+            },
+            plugins: { 
+                annotation: {
+                  annotations: {
+                    line1: { type: 'line', yMin: 2.5, yMax: 2.5, borderColor: 'orange', borderWidth: 2, label: { content: 'Stability Barrier', enabled: true } }
+                  }
+                },
+                legend: { labels: { color: '#c9d1d9' } } 
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

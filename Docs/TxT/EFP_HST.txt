@@ -1,0 +1,249 @@
+Energy Functionals on Polylogarithmic Boundaries and Their
+Dynamical Theory
+Abstract
+We introduce and study an energy functional on the boundaries of polylogarithmic image domains
+Ωs = Lis(D), s >2,
+parametrized byγ s(t) = Lis(eit),t∈[0,2π]. The functional
+Egrav(s) =αArea(Ω s) +β L(s) +γ
+Z
+∂Ωs
+κs(t)2ds,
+combines bulk, surface-tension, and bending terms. We establish the sharp thresholds >5/2
+for finiteness ofE grav(s) and analyze the associated gradient flows—both in the shape variableγ
+and the index parameters. A full coupled dynamical system is derived, and its steady states are
+characterized. The results reveal a hierarchy of geometric singularities and energy transitions that
+parallel, in a purely mathematical sense, phenomena seen in interfacial and membrane models.
+1 Introduction
+Fors >2, the analytic function
+fs(z) = Lis(z)
+maps the unit diskDonto a domain Ω s =f s(D). Its boundary
+γs(t) =f s(eit), t∈[0,2π],
+exhibits increasingly regular behavior assgrows. The objective of this paper is to study geometric
+energies associated withγ s, including:
+•a bulk term proportional to Area(Ω s),
+•a surface-tension term proportional to the perimeterL(s),
+•and a bending term involving the squared curvatureκ s(t)2.
+This structure mirrors classical surface/bending energies of elastic interfaces and also appears in effective
+models of gravitational membranes and relativistic surfaces. To allow both mathematical and applied
+interpretations, we denote the combined energy by:
+Egrav(s) =αArea(Ω s) +β L(s) +γ
+Z
+∂Ωs
+κs(t)2ds,
+whereα, β, γare fixed real coefficients. Our aim is to determine rigorously for which values ofsthe
+energy is finite, how it changes acrosss, and whether it exhibits critical transitions.
+2 Preliminaries
+2.1 Area and perimeter
+Fors >1,
+Area(Ωs) =πζ(2s−1),
+and the perimeter is given by
+L(s) =
+Z 2π
+0
+|Li s−1(eit)|dt.
+1
+2.2 Curvature
+Letγ s(t) = Lis(eit). Then
+γ′
+s(t) =iLi s−1(eit), γ ′′
+s (t) =−Li s−2(eit),
+and the curvature is
+κs(t) =
+ℑ(γ′
+s(t)γ′′s (t))
+
+|γ′s(t)|3 .
+2.3 Singular behavior neart= 0
+Using standard asymptotics of the polylogarithm, we have
+κs(t)∼
+
+
+
+C1(s)|t|s−3,2< s <3,
+C2(3)|logt|, s= 3,
+finite, s >3,
+ast→0,
+for constantsC 1(s), C2(3)̸= 0.
+3 The gravitational energy functional
+Define:
+Egrav(s) =αArea(Ω s) +β L(s) +γ
+Z
+∂Ωs
+κs(t)2ds.(3.1)
+Neart= 0, Z
+∂Ωs
+κs(t)2 ds∼C(s)
+Z ε
+0
+κs(t)2 dt.
+Using the asymptotic forms above:
+Region2< s <3:κ s(t)2 ∼C(s) 2 t2(s−3), hence
+Z ε
+0
+κs(t)2 dtconverges iff 2(s−3)>−1⇐⇒s > 5
+2.
+Regions= 3:κ 3(t)∼ |logt|, so the integral converges.
+Regions >3:Curvature bounded, so bending energy finite.
+We summarize:
+Theorem 1(Energy convergence threshold).Fors >2withγ >0,
+Egrav(s) =
+(
++∞,2< s≤5/2,
+<+∞, s >5/2.
+Thus:
+•For2< s≤5/2, no choice of lower-order terms can regularize the energy.
+•For5/2< s <3, curvature diverges pointwise but energy remains finite.
+•Ats= 3, curvature diverges logarithmically but energy remains finite.
+•Fors >3, curvature and energy are smooth.
+2
+4 Interpretation in gravitational interface language (conserva-
+tive)
+If one interprets:
+•αArea as a bulk contribution,
+•βLas surface tension,
+•γ
+R
+κ2 as bending-type interaction energy,
+then Theorem 3.1 implies qualitatively:
+•For 2< s≤5/2, large curvature contributions dominate any stabilizing term→unstable/free
+collapse region.
+•For 5/2< s <3, curvature singularities appear but their global energetic contribution is limited
+→metastable region.
+•Ats= 5/2, there is a critical transition separating unstable and stable regimes.
+•Fors >3, curvature remains bounded→stable region.
+These parallels are suggestive of critical points in interface-driven gravitational models. We emphasize
+that these interpretations do not identify physical gravitating particles or confirm any physical theory;
+they simply show that the geometry ofγ s exhibits energy transitions analogous to those seen in physical
+interface systems.
+5 Numerical predictions (testable within the model)
+The framework yields three falsifiable predictions:
+•Prediction A — Divergence regime:For anyγ >0, numerics will showE grav(s)→+∞as
+s↓5/2.
+•Prediction B — Energy minimum fors >5/2:There exists a values⋆ (dependent onα, β, γ)
+such that d
+dsEgrav(s⋆) = 0.
+•Prediction C — Critical scaling nears= 5/2:Ass→5/2 +, d
+dsEgrav(s) is expected to
+diverge.
+These predictions are mathematical and can be validated numerically.
+6 Dynamical Theory of Polylogarithmic Boundaries
+6.1 Objective
+Starting from the static energy functional (3.1), we introduce a time variableτand consider two distinct
+dynamical perspectives:
+Type Evolving Quantity Meaning
+(A) Boundary-driven flowγ(τ, t) Geometry of the interface evolves
+(B) Parameter-driven flows(τ) The smoothness index evolves instead of the shape
+Both are mathematically legitimate. The full theory combines both.
+3
+6.2 Boundary Flow: Evolution ofγ
+6.2.1 Steepest descent of the energy
+A standard principle in geometric evolution is:
+∂τ γ(τ, t) =− δEgrav
+δγ .(3.1)
+The functional derivatives yield:
+•Area term: contributes a normal force proportional to mean curvatureK s(t),
+•Perimeter term: contributes surface tension, proportional to curvatureκ s(t),
+•Bending term: contributes the Willmore force−∂ 2
+t κ− 1
+2 κ3.
+Putting these together, and converting to parametrization byt:
+∂τ γ(τ, t) =−
+
+α Ks(t) +β κ s(t) +γ
+
+∂2
+t κs(t) + 1
+2κs(t)3
+
+Ns(t),(3.2)
+whereN s(t) is the outward unit normal,K s(t) is geometric scalar from area variation, andκ s(t) is
+curvature.
+6.2.2 Well-posedness and singularity formation
+From the curvature asymptotics ofγ s:
+•Fors >3: curvature is bounded→the flow is smooth for smallτ.
+•For 5/2< s <3: curvature diverges at one point→flow is initially well-posed but driven strongly
+by the bending term near the singular point.
+•For 2< s≤5/2: bending energy infinite→no gradient flow exists in the classical sense; a
+generalized weak evolution would form an immediate singularity.
+Conclusion:The existence of a well-defined time evolution depends sharply ons. The first time-
+evolution breakdown happens exactly at the same thresholds= 5/2 as the static energy divergence.
+6.3 Parameter Flow: Dynamics ofs
+Instead of evolving the curve, we let the shape be slaved tosand allowsto evolve to minimize energy:
+d
+dτ s(τ) =− d
+dsEgrav(s(τ)).(4.1)
+6.3.1 Explicit derivative of the energy
+d
+dsEgrav(s) =απ(2ζ ′(2s−1)) +β L ′(s) +γ d
+ds
+Z
+∂Ωs
+κ2
+sds.(4.2)
+Using the curvature asymptotics:
+•Nears→5/2 +: d
+dsEgrav(s)→+∞.
+•Nears→ ∞: d
+dsEgrav(s)→ −∞.
+6.3.2 Flow consequences
+The ODE (4.1) predicts:
+•Ifsstarts withs >5/2, it monotonically moves toward a local minimum ofE grav(s) fors >5/2.
+•Ifs <5/2, the evolution pushesstoward the critical point 5/2 from below.
+•Ifs≤5/2, the energy functional cannot represent a dynamical system (divergent).
+No claim is made that such dynamics corresponds to physical cosmology or quantum gravity. This is
+strictly the evolution of a geometric energy functional.
+4
+6.4 Coupled Flow: Full System
+The most complete model combines both mechanisms:
+
+
+
+∂τ γ(τ, t) =− δEgrav
+δγ ,
+d
+dτ s(τ) =− d
+dsEgrav(s(τ)).
+(5.1)
+This system describes a boundary evolving in time while the indexsco-evolves to reduce energy. Such
+coupled energy–shape models appear in fluid membranes, elastic rods, and interface theories.
+6.4.1 Energetic properties
+d
+dτ Egrav(γ(τ,·), s(τ)) =−
+
+δEgrav
+δγ
+
+2
+−
+ d
+dsEgrav(s(τ))
+2
+≤0.(5.2)
+Thus the total energy decreases strictly unless the system is at equilibrium.
+6.5 Steady States
+A steady state satisfies:
+δEgrav
+δγ = 0, dEgrav
+ds = 0.
+That is,
+γis a critical point ofE grav(·, s), sis a critical point ofE grav(s).
+Because the curvature term becomes regular only fors >5/2, all steady states must satisfys >5/2.
+This is a mathematical conclusion, not a physical claim.
+6.6 Conservative interpretation
+If one viewsγ s as an interface influenced by a field:
+•2< s≤5/2: curvature dominates→no finite-energy evolution.
+•5/2< s <3: metastable evolution with curvature singularities.
+•s= 5/2: critical slowing down (gradient flow becomes stiff).
+•s >3: stable relaxation toward equilibrium.
+These phrases describe mathematical stability classes only. They are not interpreted as cosmological,
+quantum, or particle-level statements.
+7 Summary of core results
+Topic Result
+Static energy Finite iffs >5/2
+Boundary dynamics Well-posed iffs >5/2
+Parameter dynamics Gradient flow pushesstoward 5/2 +
+Full coupled dynamics Energy decreases monotonically
+Steady states Must satisfys >5/2
+Everything above is a rigorous mathematical consequence of the definition (3.1). No speculative physics
+is invoked.
+5
